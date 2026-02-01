@@ -144,6 +144,7 @@ func NewMongoDB(ctx context.Context, config *Config) (*Client, error) {
 			return nil, err
 		}
 
+		log.ZInfo(ctx, "MongoDB config", "Uri", config.Uri, "Address", config.Address, "Database", config.Database)
 		opts = options.Client().ApplyURI(config.Uri).SetMaxPoolSize(uint64(config.MaxPoolSize))
 	}
 
@@ -155,7 +156,8 @@ func NewMongoDB(ctx context.Context, config *Config) (*Client, error) {
 	for range config.MaxRetry {
 		cli, err = connectMongo(ctx, opts)
 		if err != nil && shouldRetry(ctx, err) {
-			log.ZError(ctx, "Fail to connect Mongo", err)
+			log.ZError(ctx, "test", nil)
+			log.ZError(ctx, "Fail to connect Mongo", err, config, opts)
 			time.Sleep(time.Second / 2)
 			continue
 		}
